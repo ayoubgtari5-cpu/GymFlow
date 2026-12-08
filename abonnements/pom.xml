@@ -17,9 +17,21 @@
     <properties>
         <java.version>17</java.version>
         <spring-cloud.version>2025.1.5</spring-cloud.version>
+        <shedlock.version>7.12.0</shedlock.version>
     </properties>
 
     <dependencies>
+        <!-- Verrou distribue : le cron ne tourne que sur une instance a la fois -->
+        <dependency>
+            <groupId>net.javacrumbs.shedlock</groupId>
+            <artifactId>shedlock-spring</artifactId>
+            <version>${shedlock.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>net.javacrumbs.shedlock</groupId>
+            <artifactId>shedlock-provider-jdbc-template</artifactId>
+            <version>${shedlock.version}</version>
+        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>

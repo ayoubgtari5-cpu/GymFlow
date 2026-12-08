@@ -55,6 +55,7 @@ Les erreurs sont renvoyées en JSON (`ProblemDetail`). Swagger : [localhost:8081
   - ou les renouvelle si le renouvellement automatique est activé et que la formule est encore proposée.
 - Rappel par e-mail `ABONNEMENTS_RAPPEL_JOURS` jours avant la fin (7 par défaut), une seule fois par période. Sans serveur SMTP, le rappel est seulement écrit dans les logs.
 - Suspension : la date de fin est repoussée du nombre de jours suspendus.
+- Verrou ShedLock (table `shedlock`) : avec plusieurs instances, la tâche planifiée ne tourne que sur une seule, donc pas de double expiration ni de double message.
 
 ## Lancer en local
 
