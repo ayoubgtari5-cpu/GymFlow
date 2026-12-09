@@ -1,0 +1,38 @@
+services:
+  nutrition-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: nutrition_db
+      POSTGRES_USER: gymflow
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-gymflow}
+    volumes:
+      - nutrition-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gymflow -d nutrition_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  nutrition-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      nutrition-db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DATABASE_URL: jdbc:postgresql://nutrition-db:5432/nutrition_db
+      DATABASE_USERNAME: gymflow
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-gymflow}
+      SERVER_PORT: 8086
+      EUREKA_URL: ${EUREKA_URL:-http://host.docker.internal:8761/eureka}
+      CONFIG_SERVER_URL: ${CONFIG_SERVER_URL:-http://host.docker.internal:8888}
+      KEYCLOAK_ISSUER_URI: ${KEYCLOAK_ISSUER_URI:-http://host.docker.internal:8080/realms/gymflow}
+      KEYCLOAK_JWK_SET_URI: ${KEYCLOAK_JWK_SET_URI:-http://host.docker.internal:8080/realms/gymflow/protocol/openid-connect/certs}
+      RABBITMQ_HOST: ${RABBITMQ_HOST:-host.docker.internal}
+    ports:
+      - "8086:8086"
+
+volumes:
+  nutrition-db-data:
