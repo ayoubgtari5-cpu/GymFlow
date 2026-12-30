@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="cours-service" />
+        <module name="config-server" />
+        <module name="nutrition-service" />
+        <module name="Eureka" />
+        <module name="Gateway" />
+      </profile>
+      <profile name="Annotation profile for performance-service" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
+        </processorPath>
+        <module name="performance-service" />
+        <module name="Equipement" />
+        <module name="abonnement-service" />
+        <module name="programme-service" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="Equipement" options="-parameters" />
+      <module name="Eureka" options="-parameters" />
+      <module name="Gateway" options="-parameters" />
+      <module name="abonnement-service" options="-parameters" />
+      <module name="config-server" options="-parameters" />
+      <module name="cours-service" options="-parameters" />
+      <module name="nutrition-service" options="-parameters" />
+      <module name="performance-service" options="-parameters" />
+      <module name="programme-service" options="-parameters" />
+    </option>
+  </component>
+</project>
