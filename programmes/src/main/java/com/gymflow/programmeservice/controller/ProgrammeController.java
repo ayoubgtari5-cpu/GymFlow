@@ -1,5 +1,7 @@
 package com.gymflow.programmeservice.controller;
 
+import org.springframework.security.access.prepost.PreAuthorize;
+
 import com.gymflow.programmeservice.dto.*;
 import com.gymflow.programmeservice.service.ProgrammePdfService;
 import com.gymflow.programmeservice.service.ProgrammeService;
@@ -50,6 +52,7 @@ public class ProgrammeController {
         return programmeService.findById(id);
     }
 
+    @PreAuthorize("hasAnyRole('coach', 'admin')")
     @PostMapping
     @Operation(summary = "Creer un programme", description = "exerciceIds est optionnel.")
     @ApiResponse(responseCode = "201", description = "Programme cree")
@@ -62,6 +65,7 @@ public class ProgrammeController {
         return ResponseEntity.created(location).body(created);
     }
 
+    @PreAuthorize("hasAnyRole('coach', 'admin')")
     @PutMapping("/{id}")
     @Operation(summary = "Modifier un programme",
             description = "Si exerciceIds est fourni, il remplace la liste des exercices.")
@@ -74,6 +78,7 @@ public class ProgrammeController {
         return programmeService.update(id, request);
     }
 
+    @PreAuthorize("hasRole('admin')")
     @DeleteMapping("/{id}")
     @Operation(summary = "Supprimer un programme", description = "Supprime aussi ses seances.")
     @ApiResponse(responseCode = "204", description = "Programme supprime")
@@ -86,6 +91,7 @@ public class ProgrammeController {
 
     // --------------------------------------------------- affectation membre
 
+    @PreAuthorize("hasAnyRole('coach', 'admin')")
     @PatchMapping("/{id}/membre")
     @Operation(summary = "Affecter le programme a un membre",
             description = "Seul le coach auteur du programme peut l'affecter (403 sinon).")
@@ -100,6 +106,7 @@ public class ProgrammeController {
 
     // --------------------------------------------- exercices du programme
 
+    @PreAuthorize("hasAnyRole('coach', 'admin')")
     @PostMapping("/{id}/exercices/{exerciceId}")
     @Operation(summary = "Ajouter un exercice au programme")
     @ApiResponse(responseCode = "200", description = "Exercice ajoute")
@@ -111,6 +118,7 @@ public class ProgrammeController {
         return programmeService.ajouterExercice(id, exerciceId);
     }
 
+    @PreAuthorize("hasAnyRole('coach', 'admin')")
     @DeleteMapping("/{id}/exercices/{exerciceId}")
     @Operation(summary = "Retirer un exercice du programme", description = "Supprime aussi ses seances cochees.")
     @ApiResponse(responseCode = "200", description = "Exercice retire")
@@ -122,6 +130,7 @@ public class ProgrammeController {
 
     // ------------------------------------------------ seances et avancement
 
+    @PreAuthorize("hasAnyRole('coach', 'admin')")
     @PostMapping("/{id}/seances")
     @Operation(summary = "Cocher une seance",
             description = "L'exercice doit faire partie du programme, le programme doit etre affecte a un membre.")
@@ -145,6 +154,7 @@ public class ProgrammeController {
         return programmeService.getSeances(id);
     }
 
+    @PreAuthorize("hasAnyRole('coach', 'admin')")
     @DeleteMapping("/{id}/seances/{seanceId}")
     @Operation(summary = "Decocher une seance")
     @ApiResponse(responseCode = "204", description = "Seance decochee")

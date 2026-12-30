@@ -1,0 +1,187 @@
+[{
+  "_id": {
+    "$oid": "6b195c15aca6599acf3e4749"
+  },
+  "membreId": {
+    "$numberLong": "987"
+  },
+  "date": {
+    "$date": "2026-10-31T23:00:00.000Z"
+  },
+  "poids": 90,
+  "taille": 180,
+  "tourDeTaille": 95,
+  "imc": 27.8,
+  "_class": "com.gymflow.performanceservice.document.Mesure"
+},
+{
+  "_id": {
+    "$oid": "6b195c15aca6599acf3e474a"
+  },
+  "membreId": {
+    "$numberLong": "987"
+  },
+  "date": {
+    "$date": "2026-11-14T23:00:00.000Z"
+  },
+  "poids": 88,
+  "taille": 180,
+  "imc": 27.2,
+  "_class": "com.gymflow.performanceservice.document.Mesure"
+},
+{
+  "_id": {
+    "$oid": "6b195c15aca6599acf3e474c"
+  },
+  "membreId": {
+    "$numberLong": "987"
+  },
+  "date": {
+    "$date": "2026-11-30T23:00:00.000Z"
+  },
+  "poids": 86,
+  "taille": 180,
+  "imc": 26.5,
+  "_class": "com.gymflow.performanceservice.document.Mesure"
+},
+{
+  "_id": {
+    "$oid": "6b196539aca6599acf3e474e"
+  },
+  "membreId": {
+    "$numberLong": "7"
+  },
+  "date": {
+    "$date": "2026-12-08T23:00:00.000Z"
+  },
+  "poids": 92,
+  "taille": 178,
+  "tourDeTaille": 98,
+  "imc": 29,
+  "commentaireCoach": "Debut du suivi",
+  "_class": "com.gymflow.performanceservice.document.Mesure"
+},
+{
+  "_id": {
+    "$oid": "6b196539aca6599acf3e4750"
+  },
+  "membreId": {
+    "$numberLong": "7"
+  },
+  "date": {
+    "$date": "2026-12-08T23:00:00.000Z"
+  },
+  "poids": 88,
+  "taille": 178,
+  "imc": 27.8,
+  "_class": "com.gymflow.performanceservice.document.Mesure"
+},
+{
+  "_id": {
+    "$oid": "6b196e7daca6599acf3e4751"
+  },
+  "membreId": {
+    "$numberLong": "7"
+  },
+  "date": {
+    "$date": "2026-12-08T23:00:00.000Z"
+  },
+  "poids": 86,
+  "taille": 178,
+  "imc": 27.1,
+  "_class": "com.gymflow.performanceservice.document.Mesure"
+},
+{
+  "_id": {
+    "$oid": "6b1973b23d9a90443ed2811f"
+  },
+  "membreId": {
+    "$numberLong": "7"
+  },
+  "date": {
+    "$date": "2026-12-08T23:00:00.000Z"
+  },
+  "poids": 84.5,
+  "taille": 178,
+  "imc": 26.7,
+  "_class": "com.gymflow.performanceservice.document.Mesure"
+},
+{
+  "_id": {
+    "$oid": "6b1a6af3e20ce8b53115c3ee"
+  },
+  "membreId": {
+    "$numberLong": "1"
+  },
+  "date": {
+    "$date": "2026-12-07T23:00:00.000Z"
+  },
+  "poids": 88,
+  "taille": 180,
+  "tourDeTaille": 92,
+  "imc": 27.2,
+  "commentaireCoach": "Bonne progression, garder le rythme",
+  "_class": "com.gymflow.performanceservice.document.Mesure"
+},
+{
+  "_id": {
+    "$oid": "6b1a6af6e20ce8b53115c3ef"
+  },
+  "membreId": {
+    "$numberLong": "1"
+  },
+  "date": {
+    "$date": "2026-12-07T23:00:00.000Z"
+  },
+  "poids": 88,
+  "taille": 180,
+  "tourDeTaille": 92,
+  "imc": 27.2,
+  "commentaireCoach": "Bonne progression, garder le rythme",
+  "_class": "com.gymflow.performanceservice.document.Mesure"
+},
+{
+  "_id": {
+    "$oid": "6b1a768d0319db861343c62d"
+  },
+  "membreId": {
+    "$numberLong": "30"
+  },
+  "date": {
+    "$date": "2026-12-09T23:00:00.000Z"
+  },
+  "poids": 69.5,
+  "taille": 172,
+  "imc": 23.5,
+  "_class": "com.gymflow.performanceservice.document.Mesure"
+},
+{
+  "_id": {
+    "$oid": "6b1a77350319db861343c62f"
+  },
+  "membreId": {
+    "$numberLong": "31"
+  },
+  "date": {
+    "$date": "2026-12-09T23:00:00.000Z"
+  },
+  "poids": 64.8,
+  "taille": 168,
+  "imc": 23,
+  "_class": "com.gymflow.performanceservice.document.Mesure"
+},
+{
+  "_id": {
+    "$oid": "6b351a5aa87fec21ef92cb6b"
+  },
+  "membreId": {
+    "$numberLong": "21"
+  },
+  "date": {
+    "$date": "2026-12-29T23:00:00.000Z"
+  },
+  "poids": 78.5,
+  "taille": 175,
+  "imc": 25.6,
+  "_class": "com.gymflow.performanceservice.document.Mesure"
+}]

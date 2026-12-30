@@ -49,6 +49,7 @@ public class AbonnementEventPublisher {
         try {
             rabbitTemplate.getObject().send(exchange, cle, versMessage(evenement));
             log.info("{} publie pour le membre {}", cle, evenement.membreId());
+            System.out.println("Notification envoyée à RabbitMQ : " + cle + " (membre " + evenement.membreId() + ")");
         } catch (AmqpException exception) {
             // La base est deja a jour : on journalise pour pouvoir republier (piste : pattern outbox)
             log.error("Echec de publication de {} pour le membre {}", cle, evenement.membreId(), exception);

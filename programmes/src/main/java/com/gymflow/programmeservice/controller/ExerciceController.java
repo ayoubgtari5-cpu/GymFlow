@@ -1,5 +1,9 @@
 package com.gymflow.programmeservice.controller;
 
+import org.springframework.security.access.prepost.PreAuthorize;
+
+import com.gymflow.programmeservice.client.EquipementDto;
+
 import com.gymflow.programmeservice.dto.ExerciceRequest;
 import com.gymflow.programmeservice.dto.ExerciceResponse;
 import com.gymflow.programmeservice.entity.Niveau;
@@ -38,6 +42,25 @@ public class ExerciceController {
         return exerciceService.search(muscle, niveau);
     }
 
+    // ------------------------------------------------ OpenFeign -> equipement-service
+
+    @GetMapping("/equipements")
+    @Operation(summary = "Lister les equipements (OpenFeign)",
+            description = "Communication synchrone : Programmes appelle equipement-service par Feign.")
+    public List<EquipementDto> listerEquipements() {
+        return exerciceService.listerEquipements();
+    }
+
+    @GetMapping("/{id}/equipement")
+    @Operation(summary = "Equipement utilise par un exercice (OpenFeign)",
+            description = "Lit l'equipementId de l'exercice puis demande l'equipement a equipement-service.")
+    @ApiResponse(responseCode = "200", description = "Equipement trouve dans equipement-service")
+    @ApiResponse(responseCode = "404", description = "Exercice introuvable, sans equipement, ou equipement inexistant",
+            content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
+    public EquipementDto equipementDeLExercice(@PathVariable Long id) {
+        return exerciceService.equipementDeLExercice(id);
+    }
+
     @GetMapping("/{id}")
     @Operation(summary = "Obtenir un exercice")
     @ApiResponse(responseCode = "200", description = "Exercice trouve")
@@ -47,6 +70,7 @@ public class ExerciceController {
         return exerciceService.findById(id);
     }
 
+    @PreAuthorize("hasAnyRole('coach', 'admin')")
     @PostMapping
     @Operation(summary = "Creer un exercice")
     @ApiResponse(responseCode = "201", description = "Exercice cree")
@@ -59,6 +83,7 @@ public class ExerciceController {
         return ResponseEntity.created(location).body(created);
     }
 
+    @PreAuthorize("hasAnyRole('coach', 'admin')")
     @PutMapping("/{id}")
     @Operation(summary = "Modifier un exercice")
     @ApiResponse(responseCode = "200", description = "Exercice modifie")
@@ -70,6 +95,7 @@ public class ExerciceController {
         return exerciceService.update(id, request);
     }
 
+    @PreAuthorize("hasRole('admin')")
     @DeleteMapping("/{id}")
     @Operation(summary = "Supprimer un exercice", description = "409 si l'exercice est utilise dans un programme.")
     @ApiResponse(responseCode = "204", description = "Exercice supprime")

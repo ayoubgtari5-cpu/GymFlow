@@ -1,5 +1,7 @@
 package com.gymflow.performanceservice.controller;
 
+import org.springframework.security.access.prepost.PreAuthorize;
+
 import com.gymflow.performanceservice.document.StatutObjectif;
 import com.gymflow.performanceservice.dto.ObjectifRequest;
 import com.gymflow.performanceservice.dto.ObjectifResponse;
@@ -47,6 +49,7 @@ public class ObjectifController {
         return objectifService.findById(id);
     }
 
+    @PreAuthorize("hasAnyRole('membre', 'coach', 'admin')")
     @PostMapping
     @Operation(summary = "Creer un objectif",
             description = "Sans valeurInitiale, elle est prise sur la derniere mesure du membre (400 s'il n'en a aucune).")
@@ -60,6 +63,7 @@ public class ObjectifController {
         return ResponseEntity.created(location).body(created);
     }
 
+    @PreAuthorize("hasAnyRole('membre', 'coach', 'admin')")
     @PutMapping("/{id}")
     @Operation(summary = "Modifier un objectif")
     @ApiResponse(responseCode = "200", description = "Objectif modifie")
@@ -71,6 +75,7 @@ public class ObjectifController {
         return objectifService.update(id, request);
     }
 
+    @PreAuthorize("hasAnyRole('coach', 'admin')")
     @DeleteMapping("/{id}")
     @Operation(summary = "Supprimer un objectif")
     @ApiResponse(responseCode = "204", description = "Objectif supprime")
@@ -81,6 +86,7 @@ public class ObjectifController {
         return ResponseEntity.noContent().build();
     }
 
+    @PreAuthorize("hasAnyRole('membre', 'coach', 'admin')")
     @PatchMapping("/{id}/statut")
     @Operation(summary = "Abandonner ou valider un objectif",
             description = "Seul un objectif EN_COURS peut passer ABANDONNE ou ATTEINT.")

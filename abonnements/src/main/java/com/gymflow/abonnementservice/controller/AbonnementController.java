@@ -1,5 +1,7 @@
 package com.gymflow.abonnementservice.controller;
 
+import org.springframework.security.access.prepost.PreAuthorize;
+
 import com.gymflow.abonnementservice.dto.AbonnementRequest;
 import com.gymflow.abonnementservice.dto.AbonnementResponse;
 import com.gymflow.abonnementservice.dto.AbonnementUpdateRequest;
@@ -59,6 +61,7 @@ public class AbonnementController {
         return abonnementService.findActif(membreId);
     }
 
+    @PreAuthorize("hasRole('admin')")
     @PostMapping
     @Operation(summary = "Souscrire un abonnement", description = "La date de fin est calculee a partir de la duree de la formule.")
     @ApiResponse(responseCode = "201", description = "Abonnement cree")
@@ -75,6 +78,7 @@ public class AbonnementController {
         return ResponseEntity.created(location).body(created);
     }
 
+    @PreAuthorize("hasRole('admin')")
     @PutMapping("/{id}")
     @Operation(summary = "Modifier un abonnement en cours", description = "Formule, date de debut, renouvellement, e-mail.")
     @ApiResponse(responseCode = "200", description = "Abonnement modifie")
@@ -88,6 +92,7 @@ public class AbonnementController {
         return abonnementService.modifier(id, request);
     }
 
+    @PreAuthorize("hasRole('admin')")
     @PatchMapping("/{id}/statut")
     @Operation(summary = "Suspendre, reprendre ou resilier",
             description = "SUSPENDU, ACTIF (reprise, la fin est repoussee des jours suspendus) ou RESILIE "
@@ -101,6 +106,7 @@ public class AbonnementController {
         return abonnementService.changerStatut(id, request.statut());
     }
 
+    @PreAuthorize("hasRole('admin')")
     @DeleteMapping("/{id}")
     @Operation(summary = "Supprimer un abonnement", description = "Suppression administrative, sans evenement publie.")
     @ApiResponse(responseCode = "204", description = "Abonnement supprime")

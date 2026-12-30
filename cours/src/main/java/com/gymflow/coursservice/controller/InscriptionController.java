@@ -1,5 +1,7 @@
 package com.gymflow.coursservice.controller;
 
+import com.gymflow.coursservice.abonnement.AbonnementDto;
+import com.gymflow.coursservice.abonnement.ConsultationAbonnement;
 import com.gymflow.coursservice.dto.InscriptionRequest;
 import com.gymflow.coursservice.dto.InscriptionResponse;
 import com.gymflow.coursservice.dto.PresenceRequest;
@@ -24,9 +26,17 @@ import java.util.List;
 public class InscriptionController {
 
     private final InscriptionService inscriptionService;
+    private final ConsultationAbonnement consultationAbonnement;
 
-    public InscriptionController(InscriptionService inscriptionService) {
+    public InscriptionController(InscriptionService inscriptionService, ConsultationAbonnement consultationAbonnement) {
         this.inscriptionService = inscriptionService;
+        this.consultationAbonnement = consultationAbonnement;
+    }
+
+    /** OpenFeign -> abonnement-service : abonnement actif du membre (404 s'il n'en a pas). */
+    @GetMapping("/membre/{membreId}/abonnement")
+    public AbonnementDto abonnementDuMembre(@PathVariable String membreId) {
+        return consultationAbonnement.abonnementActif(membreId);
     }
 
     @GetMapping

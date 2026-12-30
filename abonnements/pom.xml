@@ -21,6 +21,15 @@
     </properties>
 
     <dependencies>
+        <!-- Securite : le microservice verifie lui-meme le jeton Keycloak (2e controle) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId>
+        </dependency>
         <!-- Verrou distribue : le cron ne tourne que sur une instance a la fois -->
         <dependency>
             <groupId>net.javacrumbs.shedlock</groupId>

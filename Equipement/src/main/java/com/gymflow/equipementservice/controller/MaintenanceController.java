@@ -1,5 +1,7 @@
 package com.gymflow.equipementservice.controller;
 
+import org.springframework.security.access.prepost.PreAuthorize;
+
 import com.gymflow.equipementservice.dto.MaintenanceRequest;
 import com.gymflow.equipementservice.dto.MaintenanceResponse;
 import com.gymflow.equipementservice.dto.MaintenanceUpdateRequest;
@@ -47,6 +49,7 @@ public class MaintenanceController {
         return maintenanceService.findById(id);
     }
 
+    @PreAuthorize("hasAnyRole('coach', 'admin')")
     @PostMapping
     @Operation(summary = "Signaler une panne", description = "Ouvre une maintenance et passe l'equipement HORS_SERVICE.")
     @ApiResponse(responseCode = "201", description = "Panne signalee")
@@ -61,6 +64,7 @@ public class MaintenanceController {
         return ResponseEntity.created(location).body(created);
     }
 
+    @PreAuthorize("hasAnyRole('coach', 'admin')")
     @PutMapping("/{id}")
     @Operation(summary = "Modifier une maintenance", description = "Description et date de signalement.")
     @ApiResponse(responseCode = "200", description = "Maintenance modifiee")
@@ -72,6 +76,7 @@ public class MaintenanceController {
         return maintenanceService.update(id, request);
     }
 
+    @PreAuthorize("hasAnyRole('coach', 'admin')")
     @PatchMapping("/{id}/statut")
     @Operation(summary = "Changer le statut",
             description = "EN_COURS ou TERMINEE. Quand plus aucune panne n'est ouverte, l'equipement repasse EN_SERVICE.")
@@ -84,6 +89,7 @@ public class MaintenanceController {
         return maintenanceService.changerStatut(id, request.statut());
     }
 
+    @PreAuthorize("hasRole('admin')")
     @DeleteMapping("/{id}")
     @Operation(summary = "Supprimer une maintenance", description = "Peut remettre l'equipement EN_SERVICE.")
     @ApiResponse(responseCode = "204", description = "Maintenance supprimee")

@@ -54,6 +54,12 @@ public class EquipementListener {
         List<Exercice> exercices = exerciceRepository.findByEquipementId(evenement.equipementId());
         exercices.forEach(e -> e.setEtatEquipement(nouvelEtat));
         exerciceRepository.saveAll(exercices);
+        System.out.println("===========================");
+        System.out.println("   NOUVELLE NOTIFICATION   ");
+        System.out.println("===========================");
+        System.out.println("Equipement " + evenement.nom() + " (" + cle + ") : " + exercices.size()
+                + " exercice(s) passe(s) a " + nouvelEtat);
+        System.out.println("===========================");
         log.info("{} recu pour l'equipement {} ({}) : {} exercice(s) passe(s) a {}", cle,
                 evenement.equipementId(), evenement.nom(), exercices.size(), nouvelEtat);
     }

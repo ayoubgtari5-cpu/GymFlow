@@ -1,9 +1,15 @@
 package com.jobboard.nutrition.service;
 
+import org.springframework.web.server.ResponseStatusException;
+
+import org.springframework.http.HttpStatus;
+
+import com.jobboard.nutrition.client.BoutiqueClient;
 import com.jobboard.nutrition.client.ObjectifClient;
 import com.jobboard.nutrition.dto.ObjectifPerformance;
 import com.jobboard.nutrition.dto.PlanRequest;
 import com.jobboard.nutrition.dto.PlanResponse;
+import com.jobboard.nutrition.dto.ProduitBoutique;
 import com.jobboard.nutrition.dto.TotauxResponse;
 import com.jobboard.nutrition.entity.PlanAlimentaire;
 import com.jobboard.nutrition.exception.ForbiddenException;
@@ -21,12 +27,14 @@ public class PlanService {
     private final PlanAlimentaireRepository planRepository;
     private final RepasRepository repasRepository;
     private final ObjectifClient objectifClient;
+    private final BoutiqueClient boutiqueClient;
 
     public PlanService(PlanAlimentaireRepository planRepository, RepasRepository repasRepository,
-                       ObjectifClient objectifClient) {
+                       ObjectifClient objectifClient, BoutiqueClient boutiqueClient) {
         this.planRepository = planRepository;
         this.repasRepository = repasRepository;
         this.objectifClient = objectifClient;
+        this.boutiqueClient = boutiqueClient;
     }
 
     @Transactional
@@ -81,6 +89,34 @@ public class PlanService {
                 .findFirst()
                 .ifPresent(plan::setObjectif);
         return toResponse(planRepository.save(plan));
+    }
+
+    /**
+     * Communication synchrone Nutrition -> Performance (OpenFeign) :
+     * objectifs du membre affecte au plan, lus dans performance-service.
+     */
+    @Transactional(readOnly = true)
+    public List<ObjectifPerformance> objectifsDuMembre(Long id, String statut) {
+        PlanAlimentaire plan = getPlan(id);
+        String membreId = plan.getMembreId();
+        if (membreId == null || membreId.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Aucun membre n'est affecte au plan " + id);
+        }
+        // Performance identifie les membres par un nombre (Long)
+        return membreId.matches("\\d+") ? objectifClient.getObjectifs(membreId, statut) : List.of();
+    }
+
+    /**
+     * Communication synchrone Nutrition -> Boutique (OpenFeign) :
+     * complements alimentaires disponibles (en stock) a suggerer avec le plan.
+     * Boutique arretee : liste vide (fallback), le plan reste consultable.
+     */
+    @Transactional(readOnly = true)
+    public List<ProduitBoutique> complementsSuggeres(Long id) {
+        getPlan(id); // 404 si le plan n'existe pas
+        return boutiqueClient.getProduits("complement").stream()
+                .filter(p -> p.quantiteStock() != null && p.quantiteStock() > 0)
+                .toList();
     }
 
     @Transactional(readOnly = true)

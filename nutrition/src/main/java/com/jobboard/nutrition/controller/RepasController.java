@@ -1,12 +1,12 @@
 package com.jobboard.nutrition.controller;
 
+import org.springframework.security.access.prepost.PreAuthorize;
+
 import com.jobboard.nutrition.dto.RepasRequest;
 import com.jobboard.nutrition.dto.RepasResponse;
 import com.jobboard.nutrition.service.RepasService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -29,12 +29,12 @@ public class RepasController {
         this.repasService = repasService;
     }
 
+    @PreAuthorize("hasAnyRole('coach', 'admin')")
     @PostMapping
-    @PreAuthorize("hasAnyRole('COACH', 'ADMIN')")
     public ResponseEntity<RepasResponse> creer(@Valid @RequestBody RepasRequest request,
-                                               JwtAuthenticationToken authentication,
+                                               @RequestParam(defaultValue = "coach-1") String coachId,
                                                UriComponentsBuilder uriBuilder) {
-        RepasResponse repas = repasService.creer(request, authentication.getName(), isAdmin(authentication));
+        RepasResponse repas = repasService.creer(request, coachId, false);
         return ResponseEntity.created(uriBuilder.path("/api/repas/{id}").buildAndExpand(repas.id()).toUri())
                 .body(repas);
     }
@@ -49,22 +49,18 @@ public class RepasController {
         return repasService.obtenir(id);
     }
 
+    @PreAuthorize("hasAnyRole('coach', 'admin')")
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('COACH', 'ADMIN')")
     public RepasResponse modifier(@PathVariable Long id, @Valid @RequestBody RepasRequest request,
-                                  JwtAuthenticationToken authentication) {
-        return repasService.modifier(id, request, authentication.getName(), isAdmin(authentication));
+                                  @RequestParam(defaultValue = "coach-1") String coachId) {
+        return repasService.modifier(id, request, coachId, false);
     }
 
+    @PreAuthorize("hasRole('admin')")
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('COACH', 'ADMIN')")
-    public ResponseEntity<Void> supprimer(@PathVariable Long id, JwtAuthenticationToken authentication) {
-        repasService.supprimer(id, authentication.getName(), isAdmin(authentication));
+    public ResponseEntity<Void> supprimer(@PathVariable Long id, @RequestParam(defaultValue = "coach-1") String coachId) {
+        repasService.supprimer(id, coachId, false);
         return ResponseEntity.noContent().build();
     }
 
-    private boolean isAdmin(JwtAuthenticationToken authentication) {
-        return authentication.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN"));
-    }
 }

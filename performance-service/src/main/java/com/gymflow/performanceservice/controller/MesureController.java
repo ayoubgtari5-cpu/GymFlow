@@ -1,5 +1,7 @@
 package com.gymflow.performanceservice.controller;
 
+import org.springframework.security.access.prepost.PreAuthorize;
+
 import com.gymflow.performanceservice.dto.MesureRequest;
 import com.gymflow.performanceservice.dto.MesureResponse;
 import com.gymflow.performanceservice.service.MesureService;
@@ -43,6 +45,7 @@ public class MesureController {
         return mesureService.findById(id);
     }
 
+    @PreAuthorize("hasAnyRole('membre', 'coach', 'admin')")
     @PostMapping
     @Operation(summary = "Ajouter une mesure", description = "L'IMC est calcule ; les objectifs atteints passent ATTEINT.")
     @ApiResponse(responseCode = "201", description = "Mesure ajoutee")
@@ -55,6 +58,7 @@ public class MesureController {
         return ResponseEntity.created(location).body(created);
     }
 
+    @PreAuthorize("hasAnyRole('membre', 'coach', 'admin')")
     @PutMapping("/{id}")
     @Operation(summary = "Modifier une mesure", description = "L'IMC est recalcule.")
     @ApiResponse(responseCode = "200", description = "Mesure modifiee")
@@ -66,6 +70,7 @@ public class MesureController {
         return mesureService.update(id, request);
     }
 
+    @PreAuthorize("hasAnyRole('coach', 'admin')")
     @DeleteMapping("/{id}")
     @Operation(summary = "Supprimer une mesure")
     @ApiResponse(responseCode = "204", description = "Mesure supprimee")

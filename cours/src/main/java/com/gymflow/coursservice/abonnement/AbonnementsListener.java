@@ -34,5 +34,12 @@ class AbonnementsListener {
             throw new AmqpRejectAndDontRequeueException("membreId et survenuLe sont requis");
         }
         inscriptions.annulerInscriptionsAVenir(evenement.membreId(), evenement.survenuLe());
+        System.out.println("===========================");
+        System.out.println("   NOUVELLE NOTIFICATION   ");
+        System.out.println("===========================");
+        System.out.println("Abonnement termine (" + message.getMessageProperties().getReceivedRoutingKey()
+                + ") : inscriptions a venir du membre " + evenement.membreId() + " annulees");
+        System.out.println("===========================");
+
     }
 }

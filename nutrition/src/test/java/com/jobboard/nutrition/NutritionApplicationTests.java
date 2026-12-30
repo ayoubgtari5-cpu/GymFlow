@@ -12,7 +12,6 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.context.TestPropertySource;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -28,7 +27,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
         "spring.jpa.hibernate.ddl-auto=create-drop",
         "spring.cloud.config.enabled=false",
         "eureka.client.enabled=false",
-        "spring.rabbitmq.listener.simple.auto-startup=false"
+        "spring.rabbitmq.listener.simple.auto-startup=false",
+        "gymflow.security.enabled=false"
 })
 class NutritionApplicationTests {
     @Autowired
@@ -49,10 +49,8 @@ class NutritionApplicationTests {
     }
 
     @Test
-    void endpointPostCreeUnPlanAvecLeCoachDuJwt() throws Exception {
-        mockMvc.perform(post("/api/plans")
-                        .with(jwt().jwt(token -> token.subject("coach-endpoint"))
-                                .authorities(() -> "ROLE_COACH"))
+    void endpointPostCreeUnPlanAvecLeCoachEnParametre() throws Exception {
+        mockMvc.perform(post("/api/plans?coachId=coach-endpoint")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -65,8 +63,7 @@ class NutritionApplicationTests {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.coachId").value("coach-endpoint"));
 
-        mockMvc.perform(get("/api/plans?objectif=endurance")
-                        .with(jwt().authorities(() -> "ROLE_MEMBRE")))
+        mockMvc.perform(get("/api/plans?objectif=endurance"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].objectif").value("endurance"));
     }

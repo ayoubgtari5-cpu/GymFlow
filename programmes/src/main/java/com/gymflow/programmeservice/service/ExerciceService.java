@@ -3,6 +3,8 @@ package com.gymflow.programmeservice.service;
 import com.gymflow.programmeservice.client.EquipementClient;
 import com.gymflow.programmeservice.client.EquipementDto;
 import com.gymflow.programmeservice.entity.EtatEquipement;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.gymflow.programmeservice.dto.ExerciceRequest;
 import com.gymflow.programmeservice.dto.ExerciceResponse;
@@ -92,6 +94,28 @@ public class ExerciceService {
                     + ") est hors service : choisissez un autre equipement");
         }
         return EtatEquipement.DISPONIBLE;
+    }
+
+    // ---------------------------------------------- donnees d'Equipement (OpenFeign)
+
+    /** Liste des equipements, recuperee dans equipement-service par Feign (vide si indisponible). */
+    @Transactional(readOnly = true)
+    public List<EquipementDto> listerEquipements() {
+        return equipementClient.getEquipements();
+    }
+
+    /** Equipement utilise par un exercice, recupere dans equipement-service par Feign. */
+    @Transactional(readOnly = true)
+    public EquipementDto equipementDeLExercice(Long exerciceId) {
+        Exercice exercice = getExercice(exerciceId);
+        if (exercice.getEquipementId() == null) {
+            throw new ResourceNotFoundException("Equipement de l'exercice", exerciceId);
+        }
+        EquipementDto equipement = equipementClient.getEquipement(exercice.getEquipementId());
+        if (equipement == null) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "equipement-service est indisponible");
+        }
+        return equipement;
     }
 
     Exercice getExercice(Long id) {

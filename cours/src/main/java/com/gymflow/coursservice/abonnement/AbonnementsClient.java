@@ -11,4 +11,8 @@ public interface AbonnementsClient {
 
     @GetMapping("/api/abonnements/membre/{id}/actif")
     Response chercherActif(@PathVariable("id") String membreId);
+
+    /** Meme endpoint, mais le JSON est converti en AbonnementDto (404 -> FeignException.NotFound). */
+    @GetMapping("/api/abonnements/membre/{id}/actif")
+    AbonnementDto abonnementActif(@PathVariable("id") String membreId);
 }

@@ -22,3 +22,9 @@ Thumbs.db
 # Fichiers sensibles
 .env
 *.log
+
+# Export du realm Keycloak (mots de passe haches, secrets des clients) : non publie
+keycloak/GymFlow-realm.json
+
+# Le frontend est pousse sur la branche Frontend
+frontend/

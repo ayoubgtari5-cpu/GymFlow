@@ -1,5 +1,7 @@
 package com.gymflow.abonnementservice.controller;
 
+import org.springframework.security.access.prepost.PreAuthorize;
+
 import com.gymflow.abonnementservice.dto.FormuleRequest;
 import com.gymflow.abonnementservice.dto.FormuleResponse;
 import com.gymflow.abonnementservice.service.FormuleService;
@@ -43,6 +45,7 @@ public class FormuleController {
         return formuleService.findById(id);
     }
 
+    @PreAuthorize("hasRole('admin')")
     @PostMapping
     @Operation(summary = "Creer une formule")
     @ApiResponse(responseCode = "201", description = "Formule creee")
@@ -57,6 +60,7 @@ public class FormuleController {
         return ResponseEntity.created(location).body(created);
     }
 
+    @PreAuthorize("hasRole('admin')")
     @PutMapping("/{id}")
     @Operation(summary = "Modifier une formule", description = "active=false retire la formule des nouvelles souscriptions.")
     @ApiResponse(responseCode = "200", description = "Formule modifiee")
@@ -70,6 +74,7 @@ public class FormuleController {
         return formuleService.update(id, request);
     }
 
+    @PreAuthorize("hasRole('admin')")
     @DeleteMapping("/{id}")
     @Operation(summary = "Supprimer une formule", description = "Refuse (409) si la formule a deja ete souscrite.")
     @ApiResponse(responseCode = "204", description = "Formule supprimee")

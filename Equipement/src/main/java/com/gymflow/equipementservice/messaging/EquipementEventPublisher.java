@@ -41,6 +41,7 @@ public class EquipementEventPublisher {
             rabbitTemplate.send(exchange, evenement.cleRoutage(), versMessage(evenement));
             log.info("{} publie pour l'equipement {} ({})", evenement.cleRoutage(),
                     evenement.equipementId(), evenement.nom());
+            System.out.println("Notification envoyée à RabbitMQ : " + evenement.cleRoutage() + " - " + evenement.nom());
         } catch (AmqpException exception) {
             // La base est deja a jour : on journalise l'echec (RabbitMQ arrete ?)
             log.error("Echec de publication de {} pour l'equipement {}", evenement.cleRoutage(),

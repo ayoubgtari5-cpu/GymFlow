@@ -1,5 +1,6 @@
 package com.jobboard.nutrition.service;
 
+import com.jobboard.nutrition.client.BoutiqueClient;
 import com.jobboard.nutrition.client.ObjectifClient;
 import com.jobboard.nutrition.entity.PlanAlimentaire;
 import com.jobboard.nutrition.entity.Repas;
@@ -26,6 +27,8 @@ class PlanServiceTest {
     private RepasRepository repasRepository;
     @Mock
     private ObjectifClient objectifClient;
+    @Mock
+    private BoutiqueClient boutiqueClient;
     @InjectMocks
     private PlanService planService;
 

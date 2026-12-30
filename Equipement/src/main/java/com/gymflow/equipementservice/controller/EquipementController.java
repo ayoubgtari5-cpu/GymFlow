@@ -1,5 +1,7 @@
 package com.gymflow.equipementservice.controller;
 
+import org.springframework.security.access.prepost.PreAuthorize;
+
 import com.gymflow.equipementservice.dto.EquipementRequest;
 import com.gymflow.equipementservice.dto.EquipementResponse;
 import com.gymflow.equipementservice.dto.MaintenanceResponse;
@@ -47,6 +49,7 @@ public class EquipementController {
         return equipementService.findById(id);
     }
 
+    @PreAuthorize("hasRole('admin')")
     @PostMapping
     @Operation(summary = "Ajouter un equipement", description = "Un nouvel equipement est EN_SERVICE.")
     @ApiResponse(responseCode = "201", description = "Equipement ajoute")
@@ -59,6 +62,7 @@ public class EquipementController {
         return ResponseEntity.created(location).body(created);
     }
 
+    @PreAuthorize("hasRole('admin')")
     @PutMapping("/{id}")
     @Operation(summary = "Modifier un equipement", description = "L'etat n'est pas modifiable ici : il depend des maintenances.")
     @ApiResponse(responseCode = "200", description = "Equipement modifie")
@@ -70,6 +74,7 @@ public class EquipementController {
         return equipementService.update(id, request);
     }
 
+    @PreAuthorize("hasRole('admin')")
     @DeleteMapping("/{id}")
     @Operation(summary = "Supprimer un equipement", description = "Supprime aussi son historique de maintenances.")
     @ApiResponse(responseCode = "204", description = "Equipement supprime")

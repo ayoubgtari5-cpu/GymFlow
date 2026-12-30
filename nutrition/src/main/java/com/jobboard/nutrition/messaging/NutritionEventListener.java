@@ -19,6 +19,12 @@ public class NutritionEventListener {
 
     @RabbitListener(queues = "#{@objectifAtteintQueue.name}")
     public void onObjectifAtteint(EvenementObjectifAtteint evenement) {
+        System.out.println("===========================");
+        System.out.println("   NOUVELLE NOTIFICATION   ");
+        System.out.println("===========================");
+        System.out.println("Objectif atteint : le membre " + evenement.membreId() + " a atteint \"" + evenement.objectif()
+                + "\". Pensez a revoir son plan alimentaire.");
+        System.out.println("===========================");
         LOGGER.info("objectif.atteint recu : le membre {} a atteint \"{}\". Invitation a revoir son plan alimentaire.",
                 evenement.membreId(), evenement.objectif());
     }

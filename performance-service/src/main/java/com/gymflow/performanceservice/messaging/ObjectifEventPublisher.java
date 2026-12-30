@@ -48,6 +48,8 @@ public class ObjectifEventPublisher {
                     .setDeliveryMode(MessageDeliveryMode.PERSISTENT)
                     .build());
             log.info("objectif.atteint publie pour le membre {} ({})", evenement.membreId(), evenement.objectif());
+            System.out.println("Notification envoyée à RabbitMQ : objectif.atteint - membre " + evenement.membreId()
+                    + " a atteint \"" + evenement.objectif() + "\"");
         } catch (AmqpException exception) {
             log.error("Echec de publication de objectif.atteint pour le membre {}", evenement.membreId(), exception);
         }

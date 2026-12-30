@@ -7,6 +7,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.cloud.openfeign.FallbackFactory;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 /**
  * Appele quand equipement-service repond en erreur ou ne repond pas.
  * - 404 : l'equipement n'existe pas -> on le signale au client (404).
@@ -19,12 +21,21 @@ public class EquipementClientFallbackFactory implements FallbackFactory<Equipeme
 
     @Override
     public EquipementClient create(Throwable cause) {
-        return id -> {
-            if (cause instanceof FeignException.NotFound) {
-                throw new ResourceNotFoundException("Equipement", id);
+        return new EquipementClient() {
+            @Override
+            public List<EquipementDto> getEquipements() {
+                log.warn("equipement-service indisponible (liste) : {}", cause.toString());
+                return List.of();
             }
-            log.warn("equipement-service indisponible pour l'equipement {} : {}", id, cause.toString());
-            return null;
+
+            @Override
+            public EquipementDto getEquipement(Long id) {
+                if (cause instanceof FeignException.NotFound) {
+                    throw new ResourceNotFoundException("Equipement", id);
+                }
+                log.warn("equipement-service indisponible pour l'equipement {} : {}", id, cause.toString());
+                return null;
+            }
         };
     }
 }

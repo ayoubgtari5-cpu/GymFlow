@@ -12,5 +12,5 @@ import java.util.List;
 public interface ObjectifClient {
     @GetMapping("/api/objectifs")
     List<ObjectifPerformance> getObjectifs(@RequestParam("membreId") String membreId,
-                                           @RequestParam("statut") String statut);
+                                           @RequestParam(value = "statut", required = false) String statut);
 }
